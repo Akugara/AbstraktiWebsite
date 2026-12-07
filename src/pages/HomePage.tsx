@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Instagram } from 'lucide-react'
 import { portfolioItems, tagLabel } from '../data/portfolioData'
-import { useLang, portfolioPath, servicePath } from '../i18n/LanguageContext'
+import { useLang, portfolioPath, servicePath, reportPath } from '../i18n/LanguageContext'
 import { siteContent } from '../i18n/siteContent'
 
 const formatPrice = (n: number, lang: 'en' | 'fi') =>
@@ -226,6 +226,20 @@ const HomePage = () => {
             <a href="#portfolio" className="cta" onClick={(e) => { e.preventDefault(); scrollToSection('portfolio') }}>{c.hero.cta}</a>
             <button className="replay-btn" onClick={handleReplay}>{c.hero.replay}</button>
           </div>
+        </div>
+      </section>
+
+      {/* Report Promo */}
+      <section className="report-promo">
+        <div className="container">
+          <Link to={reportPath(lang)} className="report-promo-inner">
+            <div className="report-promo-text">
+              <span className="report-promo-tag">{c.reportPromo.tag}</span>
+              <h3>{c.reportPromo.title}</h3>
+              <p>{c.reportPromo.subtitle}</p>
+            </div>
+            <span className="report-promo-cta">{c.reportPromo.cta} →</span>
+          </Link>
         </div>
       </section>
 

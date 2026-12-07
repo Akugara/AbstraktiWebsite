@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useLang, servicePath } from '../i18n/LanguageContext'
+import { useLang, servicePath, reportPath } from '../i18n/LanguageContext'
 import { siteContent } from '../i18n/siteContent'
 
 const Footer = () => {
@@ -13,6 +13,7 @@ const Footer = () => {
         <Link to={servicePath(lang, 'video-production')}>{c.video}</Link>
         <Link to={servicePath(lang, 'graphic-design')}>{c.design}</Link>
         <Link to={servicePath(lang, 'web-design')}>{c.web}</Link>
+        <Link to={reportPath(lang)}>{c.report}</Link>
       </div>
       <p>{c.copyright}</p>
     </footer>

@@ -15,11 +15,13 @@ export interface SiteContent {
     video: string
     design: string
     web: string
+    report: string
     copyright: string
   }
   home: {
     meta: { title: string; description: string; ogTitle: string; ogDescription: string }
     hero: { titleLine1: string; titleLine2: string; subtitle: string; cta: string; replay: string }
+    reportPromo: { tag: string; title: string; subtitle: string; cta: string }
     portfolio: { heading: string; filterAll: string; filterDesign: string; filterPhoto: string; filterVideo: string }
     services: {
       heading: string
@@ -147,6 +149,7 @@ export const siteContent: Record<Lang, SiteContent> = {
       video: 'Video Production',
       design: 'Graphic Design',
       web: 'Web Design',
+      report: 'Still Real 2027 Report',
       copyright: 'Copyright © 2026 abstrakti.eu - All Rights Reserved.',
     },
     home: {
@@ -162,6 +165,12 @@ export const siteContent: Record<Lang, SiteContent> = {
         subtitle: 'Graphic Design · Photography · Video Production',
         cta: 'View work →',
         replay: '↺ Play reel',
+      },
+      reportPromo: {
+        tag: 'New report',
+        title: 'Still Real 2027',
+        subtitle: 'AI, trust and human-made brands in Finland and the Nordics. A free report from Abstrakti.',
+        cta: 'Read the report',
       },
       portfolio: {
         heading: 'Selected Work',
@@ -373,6 +382,7 @@ export const siteContent: Record<Lang, SiteContent> = {
       video: 'Videotuotanto',
       design: 'Graafinen suunnittelu',
       web: 'Verkkosivusuunnittelu',
+      report: 'Still Real 2027 -raportti',
       copyright: 'Copyright © 2026 abstrakti.eu - Kaikki oikeudet pidätetään.',
     },
     home: {
@@ -388,6 +398,12 @@ export const siteContent: Record<Lang, SiteContent> = {
         subtitle: 'Graafinen suunnittelu · Valokuvaus · Videotuotanto',
         cta: 'Katso työt →',
         replay: '↺ Toista video',
+      },
+      reportPromo: {
+        tag: 'Uusi raportti',
+        title: 'Still Real 2027',
+        subtitle: 'Tekoäly, luottamus ja ihmisten tekemät brändit Suomessa ja Pohjoismaissa. Abstraktin maksuton raportti.',
+        cta: 'Lue raportti',
       },
       portfolio: {
         heading: 'Valitut työt',

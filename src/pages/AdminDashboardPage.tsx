@@ -6,17 +6,41 @@ import {
   createGallery,
   deleteGallery,
   adminLogout,
+  listLeads,
   type GalleryMeta,
+  type ReportLead,
 } from '../lib/adminApi'
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })
+
+const formatDateTime = (iso: string) =>
+  new Date(iso).toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+
+const csvField = (value: string) => `"${value.replace(/"/g, '""')}"`
+
+const downloadLeadsCsv = (leads: ReportLead[]) => {
+  const header = ['Name', 'Email', 'Company', 'Source', 'Submitted at']
+  const rows = leads.map((l) => [l.name ?? '', l.email, l.company ?? '', l.source ?? '', l.created_at])
+  const csv = [header, ...rows].map((row) => row.map(csvField).join(',')).join('\n')
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `report-leads-${new Date().toISOString().slice(0, 10)}.csv`
+  document.body.appendChild(link)
+  link.click()
+  document.body.removeChild(link)
+  URL.revokeObjectURL(url)
+}
 
 const AdminDashboardPage = () => {
   const navigate = useNavigate()
   const [galleries, setGalleries] = useState<GalleryMeta[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [leads, setLeads] = useState<ReportLead[] | null>(null)
+  const [leadsError, setLeadsError] = useState('')
 
   const [clientName, setClientName] = useState('')
   const [type, setType] = useState<'photo' | 'video'>('photo')
@@ -39,6 +63,12 @@ const AdminDashboardPage = () => {
         setError(err instanceof Error ? err.message : 'Failed to load galleries')
       } finally {
         setLoading(false)
+      }
+      try {
+        const { leads } = await listLeads()
+        setLeads(leads)
+      } catch (err) {
+        setLeadsError(err instanceof Error ? err.message : 'Failed to load leads')
       }
     }
     load()
@@ -184,6 +214,44 @@ const AdminDashboardPage = () => {
                       </tr>
                     )
                   })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel-header">
+            <h2 className="admin-panel-title">Still Real 2027 — Report Leads</h2>
+            {leads && leads.length > 0 && (
+              <button className="admin-link-btn" onClick={() => downloadLeadsCsv(leads)}>
+                Export CSV
+              </button>
+            )}
+          </div>
+          {leadsError && <p className="form-error">{leadsError}</p>}
+          {!leadsError && leads === null && <p>Loading…</p>}
+          {leads && leads.length === 0 && <p>No downloads yet.</p>}
+          {leads && leads.length > 0 && (
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Company</th>
+                    <th>Submitted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {leads.map((lead) => (
+                    <tr key={lead.id}>
+                      <td>{lead.name || '—'}</td>
+                      <td>{lead.email}</td>
+                      <td>{lead.company || '—'}</td>
+                      <td>{formatDateTime(lead.created_at)}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

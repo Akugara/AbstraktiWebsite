@@ -2307,6 +2307,17 @@ body {
   letter-spacing: -0.2px;
 }
 
+.admin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.admin-panel-header .admin-panel-title {
+  margin-bottom: 0;
+}
+
 .admin-meta-line {
   font-size: 13px;
   color: #666;

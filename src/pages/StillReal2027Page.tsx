@@ -6,7 +6,6 @@ import { useLang, homePath, hashPath } from '../i18n/LanguageContext'
 
 const REPORT_PDF_PATH = '/Still Real 2027 — Abstrakti.pdf'
 const REPORT_PDF_URL = encodeURI(REPORT_PDF_PATH)
-const WEB3FORMS_ACCESS_KEY = 'dd872ed7-0fed-4ea6-89ae-8a3772dfb3bd'
 const UNLOCK_STORAGE_KEY = 'abstrakti_still_real_2027_unlocked'
 
 const sceneTrends = [
@@ -210,16 +209,13 @@ const StillReal2027Page = () => {
     setGateError('')
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/leads/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Still Real 2027 report download — ${email}`,
-          from_name: name || email,
           name,
           email,
           company,
@@ -227,14 +223,14 @@ const StillReal2027Page = () => {
         }),
       })
 
-      const result = await response.json()
+      const result = await response.json().catch(() => ({}))
 
-      if (result.success) {
+      if (response.ok && result.ok) {
         window.localStorage.setItem(UNLOCK_STORAGE_KEY, 'true')
         setGateStatus('success')
         triggerDownload()
       } else {
-        throw new Error(result.message || 'Something went wrong. Please try again or email us directly.')
+        throw new Error(result.error || 'Something went wrong. Please try again or email us directly.')
       }
     } catch (err) {
       setGateStatus('error')

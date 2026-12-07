@@ -105,6 +105,19 @@ export function setGalleryCover(slug: string, cover: { filename: string; subtitl
   })
 }
 
+export interface ReportLead {
+  id: number
+  name: string | null
+  email: string
+  company: string | null
+  source: string | null
+  created_at: string
+}
+
+export function listLeads() {
+  return request<{ leads: ReportLead[] }>('/api/admin/leads')
+}
+
 export function uploadFileToR2(uploadUrl: string, file: File, onProgress: (pct: number) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()

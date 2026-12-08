@@ -59,6 +59,75 @@ export interface PortfolioItem {
 
 export const portfolioItems: PortfolioItem[] = [
   {
+    id: 15,
+    slug: 'ravintola-humo',
+    title: { en: 'Ravintola Humo – Menu Photography', fi: 'Ravintola Humo – Ruokalistakuvaus' },
+    client: 'Ravintola Humo',
+    year: 2026,
+    description: {
+      en: 'Ravintola Humo is a family-owned restaurant located in Kokkola, Finland. We were in charge of developing a new visual style for their social media photography.\n\nA team of three photographers and videographers covered the shoot.',
+      fi: 'Ravintola Humo on perheyritys Kokkolassa. Vastasimme uuden visuaalisen tyylin kehittämisestä heidän sosiaalisen median valokuvaukseensa.\n\nKolmen valokuvaajan ja videokuvaajan tiimi kuvasi tuotannon.',
+    },
+    role: [{ en: 'Photographer', fi: 'Valokuvaaja' }],
+    credits: [
+      { role: { en: 'Creative Direction & Photography', fi: 'Luova suunnittelu ja valokuvaus' }, names: 'Agustin Garagorry' },
+      { role: { en: 'Videography', fi: 'Videokuvaus' }, names: 'Frank Rios' }
+    ],
+    tags: ['Photography'],
+    image: '/FrameRavintolaHumo.jpg',
+    mainImage: '/projects/ravintolahumo/mainimage.jpg',
+    imageRows: [
+      {
+        layout: 'full',
+        images: [
+          { id: 1, url: '/projects/ravintolahumo/HumoRegularDishes-53.jpg' }
+        ]
+      },
+      {
+        layout: 'three-column',
+        images: [
+          { id: 2, url: '/projects/ravintolahumo/HumoRegularDishes-31.jpg' },
+          { id: 3, url: '/projects/ravintolahumo/HumoRegularDishes-34.jpg' },
+          { id: 4, url: '/projects/ravintolahumo/HumoRegularDishes-37.jpg' }
+        ]
+      },
+      {
+        layout: 'two-column',
+        images: [
+          { id: 5, url: '/projects/ravintolahumo/HumoRegularDishes-38.jpg' },
+          { id: 6, url: '/projects/ravintolahumo/HumoRegularDishes-39.jpg' }
+        ]
+      },
+      {
+        layout: 'full',
+        images: [
+          { id: 7, url: '/projects/ravintolahumo/HumoRegularJoulu-5.jpg' }
+        ]
+      },
+      {
+        layout: 'three-column',
+        images: [
+          { id: 8, url: '/projects/ravintolahumo/HumoRegularDishes-51.jpg' },
+          { id: 9, url: '/projects/ravintolahumo/HumoRegularDishes-67.jpg' },
+          { id: 10, url: '/projects/ravintolahumo/HumoRegularDishes-87.jpg' }
+        ]
+      },
+      {
+        layout: 'two-column',
+        images: [
+          { id: 11, url: '/projects/ravintolahumo/HumoRegularDishes-95.jpg' },
+          { id: 12, url: '/projects/ravintolahumo/HumoRegularDishes-11.jpg' }
+        ]
+      },
+      {
+        layout: 'full',
+        images: [
+          { id: 13, url: '/projects/ravintolahumo/HumoRegularDishes-26.jpg' }
+        ]
+      }
+    ]
+  },
+  {
     id: 14,
     slug: 'slush-2026',
     title: { en: 'Slush 2026 – Event Photography', fi: 'Slush 2026 – Tapahtumakuvaus' },

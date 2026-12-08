@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { useLang, homePath, hashPath, servicePath } from '../i18n/LanguageContext'
@@ -15,6 +15,10 @@ const PricingPage = () => {
   const pricingMeta = siteContent[lang].pricing.meta
   const [serviceType, setServiceType] = useState('photo-video')
   const [socialPeriod, setSocialPeriod] = useState<'3' | '6' | '12'>('3')
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   const socialPricing: Record<string, Record<'3' | '6' | '12', number>> = {
     starter: { '3': 390, '6': 360, '12': 330 },

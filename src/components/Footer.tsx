@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { useLang, servicePath, reportPath } from '../i18n/LanguageContext'
+import { useLang, servicePath, reportPath, pricingPath } from '../i18n/LanguageContext'
 import { siteContent } from '../i18n/siteContent'
 
 const Footer = () => {
@@ -9,6 +9,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-links">
+        <Link to={pricingPath(lang)}>{c.pricing}</Link>
         <Link to={servicePath(lang, 'photography')}>{c.photography}</Link>
         <Link to={servicePath(lang, 'video-production')}>{c.video}</Link>
         <Link to={servicePath(lang, 'graphic-design')}>{c.design}</Link>

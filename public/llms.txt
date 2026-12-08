@@ -6,8 +6,9 @@ We are a solution-oriented creative studio with over a decade of experience, kno
 
 ## Services
 
-- [Photography](https://abstrakti.eu/services/photography): Professional photography for products, portraits, events, and commercial needs. Packages from €650, commercial usage rights included.
-- [Video Production](https://abstrakti.eu/services/video-production): Brand films, promotional videos, and short-form content with professional editing and color grading. Packages from €720.
+- [Pricing & Packages](https://abstrakti.eu/pricing): Full price list and side-by-side package comparison for photography, video, design, web design, and social media management.
+- [Photography](https://abstrakti.eu/services/photography): Professional photography for products, portraits, events, and commercial needs. Packages from €850, commercial usage rights included.
+- [Video Production](https://abstrakti.eu/services/video-production): Brand films, promotional videos, and short-form content with professional editing and color grading. Packages from €950.
 - [Graphic Design & Brand Identity](https://abstrakti.eu/services/graphic-design): Logo design, brand identity systems, and visual guidelines for startups and businesses. Packages from €790.
 - [Web Design](https://abstrakti.eu/services/web-design): Custom, responsive website design from a single landing page to a full multi-page business site. Packages from €450.
 

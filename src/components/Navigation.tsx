@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
-import { useLang, homePath, hashPath, switchLangPath } from '../i18n/LanguageContext'
+import { useLang, homePath, hashPath, pricingPath, switchLangPath } from '../i18n/LanguageContext'
 import { siteContent } from '../i18n/siteContent'
 
 const Navigation = () => {
@@ -73,6 +73,14 @@ const Navigation = () => {
                 onClick={(e) => handleLinkClick(e, 'services')}
               >
                 {c.services}
+              </Link>
+            </li>
+            <li>
+              <Link
+                to={pricingPath(lang)}
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {c.pricing}
               </Link>
             </li>
             <li>

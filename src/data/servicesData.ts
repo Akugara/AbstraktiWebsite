@@ -5,7 +5,7 @@ export interface PricingTier {
   price: LocalizedText
   description: LocalizedText
   features: LocalizedText[]
-  monthlyNote: LocalizedText
+  monthlyNote?: LocalizedText
   featured?: boolean
 }
 
@@ -36,8 +36,8 @@ export const servicesData: ServicePageData[] = [
     name: { en: 'Photography', fi: 'Valokuvaus' },
     metaTitle: { en: 'Photography Services in Turku, Finland | Abstrakti', fi: 'Valokuvauspalvelut Turussa | Abstrakti' },
     metaDescription: {
-      en: 'Professional photography based in Turku, Finland, serving clients across Finland, Europe and worldwide. Commercial usage rights included. Reference prices from €650.',
-      fi: 'Ammattimaista valokuvausta Turusta, palvelemme asiakkaita ympäri Suomen, Euroopan ja maailman. Kaupalliset käyttöoikeudet sisältyvät. Viitteelliset hinnat alkaen 650 €.',
+      en: 'Professional photography based in Turku, Finland, serving clients across Finland, Europe and worldwide. Commercial usage rights included. Reference prices from €850.',
+      fi: 'Ammattimaista valokuvausta Turusta, palvelemme asiakkaita ympäri Suomen, Euroopan ja maailman. Kaupalliset käyttöoikeudet sisältyvät. Viitteelliset hinnat alkaen 850 €.',
     },
     heroEyebrow: { en: 'Photography Services · Based in Finland, Available Worldwide', fi: 'Valokuvauspalvelut · Suomesta käsin, saatavilla maailmanlaajuisesti' },
     heroIntro: [
@@ -57,7 +57,7 @@ export const servicesData: ServicePageData[] = [
     pricingTiers: [
       {
         name: 'Photography',
-        price: { en: '€650', fi: '650 €' },
+        price: { en: '€850', fi: '850 €' },
         description: { en: 'Professional photography services for products, portraits, or commercial needs.', fi: 'Ammattimaista valokuvauspalvelua tuotteille, muotokuville tai kaupallisiin tarpeisiin.' },
         features: [
           { en: 'Half day session (4 hours)', fi: 'Puolen päivän kuvaussessio (4 tuntia)' },
@@ -65,7 +65,6 @@ export const servicesData: ServicePageData[] = [
           { en: '50+ high-resolution photos', fi: '50+ korkearesoluutioista kuvaa' },
           { en: 'Commercial usage rights', fi: 'Kaupalliset käyttöoikeudet' },
         ],
-        monthlyNote: { en: 'Monthly package: €465/session (3-month commitment)', fi: 'Kuukausipaketti: 465 €/sessio (3 kuukauden sitoumus)' },
       },
     ],
     upsell: { text: { en: 'Need video too? See our Photography & Video bundle pricing', fi: 'Tarvitsetko myös videota? Katso valokuvaus- ja videopaketin hinnoittelu' } },
@@ -120,8 +119,8 @@ export const servicesData: ServicePageData[] = [
     name: { en: 'Video Production', fi: 'Videotuotanto' },
     metaTitle: { en: 'Video Production Services in Turku, Finland | Abstrakti', fi: 'Videotuotantopalvelut Turussa | Abstrakti' },
     metaDescription: {
-      en: 'Brand films, promotional videos and short-form content produced in Turku, Finland, for clients across Finland, Europe and worldwide. Professional editing and color grading included. Reference prices from €720.',
-      fi: 'Brändivideot, mainosvideot ja lyhytmuotoinen sisältö tuotettuna Turussa, palvelemme asiakkaita ympäri Suomen, Euroopan ja maailman. Ammattimainen editointi ja värimäärittely sisältyvät. Viitteelliset hinnat alkaen 720 €.',
+      en: 'Brand films, promotional videos and short-form content produced in Turku, Finland, for clients across Finland, Europe and worldwide. Professional editing and color grading included. Reference prices from €950.',
+      fi: 'Brändivideot, mainosvideot ja lyhytmuotoinen sisältö tuotettuna Turussa, palvelemme asiakkaita ympäri Suomen, Euroopan ja maailman. Ammattimainen editointi ja värimäärittely sisältyvät. Viitteelliset hinnat alkaen 950 €.',
     },
     heroEyebrow: { en: 'Video Production · Based in Finland, Available Worldwide', fi: 'Videotuotanto · Suomesta käsin, saatavilla maailmanlaajuisesti' },
     heroIntro: [
@@ -141,7 +140,7 @@ export const servicesData: ServicePageData[] = [
     pricingTiers: [
       {
         name: 'Video',
-        price: { en: '€720', fi: '720 €' },
+        price: { en: '€950', fi: '950 €' },
         description: { en: 'Cinematic video production for brands or promotional content.', fi: 'Elokuvallista videotuotantoa brändeille tai mainossisältöön.' },
         features: [
           { en: 'Half day filming (4 hours)', fi: 'Puolen päivän kuvaus (4 tuntia)' },
@@ -150,7 +149,6 @@ export const servicesData: ServicePageData[] = [
           { en: 'Background music & sound design', fi: 'Taustamusiikki ja äänisuunnittelu' },
           { en: 'Format tailored to your needs', fi: 'Formaatti räätälöitynä tarpeisiisi' },
         ],
-        monthlyNote: { en: 'Monthly package: €585/session (3-month commitment)', fi: 'Kuukausipaketti: 585 €/sessio (3 kuukauden sitoumus)' },
       },
     ],
     upsell: { text: { en: 'Need photography too? See our Photography & Video bundle pricing', fi: 'Tarvitsetko myös valokuvausta? Katso valokuvaus- ja videopaketin hinnoittelu' } },
@@ -237,7 +235,7 @@ export const servicesData: ServicePageData[] = [
       },
       {
         name: 'Brand Identity',
-        price: { en: '€1,695', fi: '1 695 €' },
+        price: { en: '€2,250', fi: '2 250 €' },
         description: { en: 'Complete brand identity system with comprehensive visual guidelines and marketing materials.', fi: 'Täydellinen brändi-identiteettijärjestelmä kattavilla visuaalisilla ohjeistuksilla ja markkinointimateriaaleilla.' },
         features: [
           { en: 'Brand strategy & positioning', fi: 'Brändistrategia ja asemointi' },
@@ -250,6 +248,21 @@ export const servicesData: ServicePageData[] = [
         ],
         monthlyNote: { en: 'Add monthly design support: +€450/month for ongoing social media graphics, marketing materials & brand asset updates', fi: 'Lisää kuukausittainen suunnittelutuki: +450 €/kk jatkuviin sosiaalisen median grafiikoihin, markkinointimateriaaleihin ja brändimateriaalien päivityksiin' },
         featured: true,
+      },
+      {
+        name: 'Brand & Web',
+        price: { en: '€2,850', fi: '2 850 €' },
+        description: { en: 'Complete brand identity plus a custom business website — for brands ready to launch online without a photo or video shoot.', fi: 'Täydellinen brändi-identiteetti sekä räätälöity yrityksen verkkosivusto — brändeille, jotka ovat valmiita lanseeraamaan verkossa ilman kuvaus- tai videosessiota.' },
+        features: [
+          { en: 'Brand strategy & positioning', fi: 'Brändistrategia ja asemointi' },
+          { en: 'Logo design (3+ concepts)', fi: 'Logosuunnittelu (3+ konseptia)' },
+          { en: 'Complete brand guidelines', fi: 'Täydelliset brändiohjeet' },
+          { en: 'Business card, letterhead & email signature', fi: 'Käyntikortti, kirjelomake ja sähköpostiallekirjoitus' },
+          { en: 'Custom website (up to 6 pages)', fi: 'Räätälöity verkkosivusto (jopa 6 sivua)' },
+          { en: 'On-page SEO & Google Analytics setup', fi: 'On-page SEO ja Google Analytics -asetukset' },
+          { en: '2 revision rounds', fi: '2 korjauskierrosta' },
+        ],
+        monthlyNote: { en: 'Add monthly design support: +€450/month, or hosting & maintenance only: +€10/month', fi: 'Lisää kuukausittainen suunnittelutuki: +450 €/kk, tai pelkkä ylläpito ja hosting: +10 €/kk' },
       },
       {
         name: 'Full Studio',

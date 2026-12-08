@@ -113,7 +113,7 @@ const ServicePage = () => {
                   <li key={index}>{feature[lang]}</li>
                 ))}
               </ul>
-              <div className="package-monthly">{tier.monthlyNote[lang]}</div>
+              {tier.monthlyNote && <div className="package-monthly">{tier.monthlyNote[lang]}</div>}
             </div>
           ))}
         </div>

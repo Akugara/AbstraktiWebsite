@@ -5,12 +5,14 @@ export interface SiteContent {
     home: string
     portfolio: string
     services: string
+    pricing: string
     about: string
     team: string
     contact: string
     toggleMenu: string
   }
   footer: {
+    pricing: string
     photography: string
     video: string
     design: string
@@ -28,6 +30,8 @@ export interface SiteContent {
       introLine1: string
       introLine2: string
       introAlv: string
+      startingAt: string
+      viewPricingCta: string
       togglePhotoVideo: string
       toggleDesign: string
       toggleWebDesign: string
@@ -36,11 +40,12 @@ export interface SiteContent {
       period6: string
       period12: string
       mostPopular: string
-      photography: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
-      video: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
-      bundle: { title: string; price: string; description: string; features: string[]; monthlyNote: string }
+      photography: { title: string; price: string; description: string; features: string[]; learnMore: string }
+      video: { title: string; price: string; description: string; features: string[]; learnMore: string }
+      bundle: { title: string; price: string; description: string; features: string[] }
       essentials: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
       brandIdentity: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
+      brandWeb: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
       fullStudio: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
       landingPage: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
       businessWebsite: { title: string; price: string; description: string; features: string[]; learnMore: string; monthlyNote: string }
@@ -131,6 +136,9 @@ export interface SiteContent {
       tags: string[]
     }
   }
+  pricing: {
+    meta: { title: string; description: string; ogTitle: string; ogDescription: string }
+  }
 }
 
 export const siteContent: Record<Lang, SiteContent> = {
@@ -139,12 +147,14 @@ export const siteContent: Record<Lang, SiteContent> = {
       home: 'HOME',
       portfolio: 'PORTFOLIO',
       services: 'SERVICES',
+      pricing: 'PRICING',
       about: 'ABOUT',
       team: 'TEAM',
       contact: 'CONTACT',
       toggleMenu: 'Toggle menu',
     },
     footer: {
+      pricing: 'Pricing',
       photography: 'Photography',
       video: 'Video Production',
       design: 'Graphic Design',
@@ -183,7 +193,7 @@ export const siteContent: Record<Lang, SiteContent> = {
         heading: 'Services & Packages',
         introLine1: 'Based in Turku, Finland, we work with clients across Finland and Europe.',
         introLine2: 'We offer flexible service packages tailored to your needs. All prices are reference points and can be adjusted to fit your specific project.',
-        introAlv: 'ALV 0%',
+        introAlv: 'VAT 0%',
         togglePhotoVideo: 'Photography & Video',
         toggleDesign: 'Graphic Design',
         toggleWebDesign: 'Web Design',
@@ -192,28 +202,27 @@ export const siteContent: Record<Lang, SiteContent> = {
         period6: '6 Months',
         period12: '12 Months',
         mostPopular: 'Most Popular',
+        startingAt: 'Starting at',
+        viewPricingCta: 'See full pricing & packages →',
         photography: {
           title: 'Photography',
-          price: '€650',
+          price: '€850',
           description: 'Professional photography services for products, portraits, or commercial needs.',
           features: ['Half day session (4 hours)', 'Professional editing', '50+ high-resolution photos', 'Commercial usage rights'],
           learnMore: 'Learn more about Photography →',
-          monthlyNote: 'Monthly package: €465/session (3-month commitment)',
         },
         video: {
           title: 'Video',
-          price: '€720',
+          price: '€950',
           description: 'Cinematic video production for brands or promotional content.',
           features: ['Half day filming (4 hours)', 'Professional editing & color grading', '1-3 minute final video', 'Background music & sound design', 'Format tailored to your needs'],
           learnMore: 'Learn more about Video Production →',
-          monthlyNote: 'Monthly package: €585/session (3-month commitment)',
         },
         bundle: {
           title: 'Photography & Video Bundle',
-          price: '€1,090',
+          price: '€1,450',
           description: 'A full shoot combining photography and videography for comprehensive brand coverage.',
           features: ['Full shoot (6 hours)', '3 professional videos', '5 short-form clips', '50+ high-resolution photos', 'Professional editing & color grading', 'Commercial usage rights', 'Format tailored to your needs'],
-          monthlyNote: 'Monthly package: €925/session (3-month commitment)',
         },
         essentials: {
           title: 'Essentials',
@@ -225,11 +234,19 @@ export const siteContent: Record<Lang, SiteContent> = {
         },
         brandIdentity: {
           title: 'Brand Identity',
-          price: '€1,695',
+          price: '€2,250',
           description: 'Complete brand identity system with comprehensive visual guidelines and marketing materials.',
           features: ['Brand strategy & positioning', 'Logo design (3+ concepts)', 'Complete brand guidelines', 'Business card, letterhead & email signature', 'Marketing collateral templates', 'Social media brand kit', '2 revision rounds'],
           learnMore: 'Learn more about Graphic Design →',
           monthlyNote: 'Add monthly design support: +€450/month for ongoing social media graphics, marketing materials & brand asset updates',
+        },
+        brandWeb: {
+          title: 'Brand & Web',
+          price: '€2,850',
+          description: 'Complete brand identity plus a custom business website — for brands ready to launch online without a photo or video shoot.',
+          features: ['Brand strategy & positioning', 'Logo design (3+ concepts)', 'Complete brand guidelines', 'Business card, letterhead & email signature', 'Custom website (up to 6 pages)', 'On-page SEO & Google Analytics setup', '2 revision rounds'],
+          learnMore: 'Learn more about Graphic Design →',
+          monthlyNote: 'Add monthly design support: +€450/month, or hosting & maintenance only: +€10/month',
         },
         fullStudio: {
           title: 'Full Studio',
@@ -366,18 +383,28 @@ export const siteContent: Record<Lang, SiteContent> = {
         tags: ['Graphic Design', 'Brand Identity Design', 'Logo Design', 'Brand Consulting', 'Art Direction & Consulting', 'Professional Photography', 'Commercial Photography', 'Event Photography & Videography', 'Drone Photography & Videography', 'Real Estate Photography', 'Portrait Photography', 'Sports Photography', 'Product Photography', 'Brand Photography', 'Pet Photography', 'Graduation Photography', 'Video Production', 'Brand Films', 'Commercial Videos', 'Short-Form Video', 'Aftermovies', 'Interview Videos', 'Event Videos', 'Drone Videos', 'Music Videos', 'Wedding Films', 'Video Editing Services', 'Content Production', 'Event Production', 'Social Media', 'UGC Content Creation', 'Website Design'],
       },
     },
+    pricing: {
+      meta: {
+        title: 'Pricing & Packages | Photography, Video, Design & Web | Abstrakti',
+        description: 'Full pricing for every Abstrakti service: photography, video production, graphic design & brand identity, web design, and social media management. Reference prices, compared side by side.',
+        ogTitle: 'Pricing & Packages | Abstrakti',
+        ogDescription: 'Compare every Abstrakti package — photography, video, design, web design and social media — in one place.',
+      },
+    },
   },
   fi: {
     nav: {
       home: 'KOTI',
       portfolio: 'TYÖT',
       services: 'PALVELUT',
+      pricing: 'HINNAT',
       about: 'MEISTÄ',
       team: 'TIIMI',
       contact: 'YHTEYS',
       toggleMenu: 'Valikko',
     },
     footer: {
+      pricing: 'Hinnoittelu',
       photography: 'Valokuvaus',
       video: 'Videotuotanto',
       design: 'Graafinen suunnittelu',
@@ -425,28 +452,27 @@ export const siteContent: Record<Lang, SiteContent> = {
         period6: '6 kuukautta',
         period12: '12 kuukautta',
         mostPopular: 'Suosituin',
+        startingAt: 'Alkaen',
+        viewPricingCta: 'Katso kaikki hinnat ja paketit →',
         photography: {
           title: 'Valokuvaus',
-          price: '650 €',
+          price: '850 €',
           description: 'Ammattimaista valokuvauspalvelua tuotteille, muotokuville tai kaupallisiin tarpeisiin.',
           features: ['Puolen päivän kuvaussessio (4 tuntia)', 'Ammattimainen kuvankäsittely', '50+ korkearesoluutioista kuvaa', 'Kaupalliset käyttöoikeudet'],
           learnMore: 'Lue lisää valokuvauksesta →',
-          monthlyNote: 'Kuukausipaketti: 465 €/sessio (3 kuukauden sitoumus)',
         },
         video: {
           title: 'Video',
-          price: '720 €',
+          price: '950 €',
           description: 'Elokuvallista videotuotantoa brändeille tai mainossisältöön.',
           features: ['Puolen päivän kuvaus (4 tuntia)', 'Ammattimainen editointi ja värimäärittely', '1–3 minuutin lopullinen video', 'Taustamusiikki ja äänisuunnittelu', 'Formaatti räätälöitynä tarpeisiisi'],
           learnMore: 'Lue lisää videotuotannosta →',
-          monthlyNote: 'Kuukausipaketti: 585 €/sessio (3 kuukauden sitoumus)',
         },
         bundle: {
           title: 'Valokuvaus- ja videopaketti',
-          price: '1 090 €',
+          price: '1 450 €',
           description: 'Täysimittainen kuvaus, joka yhdistää valokuvauksen ja videokuvauksen kattavaan brändimateriaaliin.',
           features: ['Täysi kuvauspäivä (6 tuntia)', '3 ammattimaista videota', '5 lyhytmuotoista klippiä', '50+ korkearesoluutioista kuvaa', 'Ammattimainen editointi ja värimäärittely', 'Kaupalliset käyttöoikeudet', 'Formaatti räätälöitynä tarpeisiisi'],
-          monthlyNote: 'Kuukausipaketti: 925 €/sessio (3 kuukauden sitoumus)',
         },
         essentials: {
           title: 'Essentials',
@@ -458,11 +484,19 @@ export const siteContent: Record<Lang, SiteContent> = {
         },
         brandIdentity: {
           title: 'Brand Identity',
-          price: '1 695 €',
+          price: '2 250 €',
           description: 'Täydellinen brändi-identiteettijärjestelmä kattavilla visuaalisilla ohjeistuksilla ja markkinointimateriaaleilla.',
           features: ['Brändistrategia ja asemointi', 'Logosuunnittelu (3+ konseptia)', 'Täydelliset brändiohjeet', 'Käyntikortti, kirjelomake ja sähköpostiallekirjoitus', 'Markkinointimateriaalien mallipohjat', 'Sosiaalisen median brändipaketti', '2 korjauskierrosta'],
           learnMore: 'Lue lisää graafisesta suunnittelusta →',
           monthlyNote: 'Lisää kuukausittainen suunnittelutuki: +450 €/kk jatkuviin sosiaalisen median grafiikoihin, markkinointimateriaaleihin ja brändimateriaalien päivityksiin',
+        },
+        brandWeb: {
+          title: 'Brändi ja verkkosivu',
+          price: '2 850 €',
+          description: 'Täydellinen brändi-identiteetti sekä räätälöity yrityksen verkkosivusto — brändeille, jotka ovat valmiita lanseeraamaan verkossa ilman kuvaus- tai videosessiota.',
+          features: ['Brändistrategia ja asemointi', 'Logosuunnittelu (3+ konseptia)', 'Täydelliset brändiohjeet', 'Käyntikortti, kirjelomake ja sähköpostiallekirjoitus', 'Räätälöity verkkosivusto (jopa 6 sivua)', 'On-page SEO ja Google Analytics -asetukset', '2 korjauskierrosta'],
+          learnMore: 'Lue lisää graafisesta suunnittelusta →',
+          monthlyNote: 'Lisää kuukausittainen suunnittelutuki: +450 €/kk, tai pelkkä ylläpito ja hosting: +10 €/kk',
         },
         fullStudio: {
           title: 'Full Studio',
@@ -597,6 +631,14 @@ export const siteContent: Record<Lang, SiteContent> = {
         },
         tagsHeading: 'Mitä tarjoamme',
         tags: ['Graafinen suunnittelu', 'Brändi-identiteetin suunnittelu', 'Logosuunnittelu', 'Brändikonsultointi', 'Taiteellinen johtaminen ja konsultointi', 'Ammattivalokuvaus', 'Kaupallinen valokuvaus', 'Tapahtumakuvaus ja -video', 'Droonikuvaus ja -video', 'Kiinteistökuvaus', 'Muotokuvaus', 'Urheilukuvaus', 'Tuotekuvaus', 'Brändikuvaus', 'Lemmikkikuvaus', 'Valmistujaiskuvaus', 'Videotuotanto', 'Brändivideot', 'Mainosvideot', 'Lyhytvideot', 'Jälkimainosvideot', 'Haastatteluvideot', 'Tapahtumavideot', 'Droonivideot', 'Musiikkivideot', 'Häävideot', 'Videoeditointipalvelut', 'Sisällöntuotanto', 'Tapahtumatuotanto', 'Sosiaalinen media', 'UGC-sisällöntuotanto', 'Verkkosivusuunnittelu'],
+      },
+    },
+    pricing: {
+      meta: {
+        title: 'Hinnoittelu ja paketit | Valokuvaus, video, suunnittelu ja web | Abstrakti',
+        description: 'Kaikkien Abstraktin palveluiden hinnoittelu: valokuvaus, videotuotanto, graafinen suunnittelu ja brändi-identiteetti, verkkosivusuunnittelu sekä sosiaalisen median hallinta. Viitteelliset hinnat vertailtavana samassa paikassa.',
+        ogTitle: 'Hinnoittelu ja paketit | Abstrakti',
+        ogDescription: 'Vertaile kaikkia Abstraktin paketteja — valokuvaus, video, suunnittelu, verkkosivut ja sosiaalinen media — yhdessä paikassa.',
       },
     },
   },

@@ -3,42 +3,24 @@ import { Link, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Instagram } from 'lucide-react'
 import { portfolioItems, tagLabel } from '../data/portfolioData'
-import { useLang, portfolioPath, servicePath, reportPath } from '../i18n/LanguageContext'
+import { useLang, portfolioPath, pricingPath, reportPath } from '../i18n/LanguageContext'
 import { siteContent } from '../i18n/siteContent'
 
 const formatPrice = (n: number, lang: 'en' | 'fi') =>
   lang === 'fi' ? `${n.toLocaleString('fi-FI')} €` : `€${n.toLocaleString('en-US')}`
+
+const perMonthSuffix = (lang: 'en' | 'fi') => (lang === 'fi' ? '/kk' : '/mo')
 
 const HomePage = () => {
   const location = useLocation()
   const lang = useLang()
   const c = siteContent[lang].home
   const [activeFilter, setActiveFilter] = useState('ALL')
-  const [serviceType, setServiceType] = useState('photo-video')
-  const [socialPeriod, setSocialPeriod] = useState<'3' | '6' | '12'>('3')
   const [videoEnded, setVideoEnded] = useState(false)
   const heroVideoRef = useRef<HTMLVideoElement>(null)
 
-  const socialPricing: Record<string, Record<'3' | '6' | '12', number>> = {
-    starter: { '3': 390, '6': 360, '12': 330 },
-    growth: { '3': 650, '6': 590, '12': 520 },
-    fullManagement: { '3': 950, '6': 850, '12': 750 },
-    fullPackage: { '3': 1490, '6': 1370, '12': 1230 },
-  }
-
-  const periodLabels: Record<'3' | '6' | '12', string> = {
-    '3': c.services.social.period3Commitment,
-    '6': c.services.social.period6Commitment,
-    '12': c.services.social.period12Commitment,
-  }
-
-  const getSavingsLabel = (tierKey: keyof typeof socialPricing) => {
-    if (socialPeriod === '3') return null
-    const basePrice = socialPricing[tierKey]['3']
-    const currentPrice = socialPricing[tierKey][socialPeriod]
-    const savings = Math.round((1 - currentPrice / basePrice) * 100)
-    return `${c.services.social.save} ${savings}%`
-  }
+  // Social media's lowest monthly entry point, for the homepage teaser card.
+  const socialStarterFrom = 390
 
   const WEB3FORMS_ACCESS_KEY = 'dd872ed7-0fed-4ea6-89ae-8a3772dfb3bd'
 
@@ -310,356 +292,42 @@ const HomePage = () => {
             <span style={{ fontSize: '0.9em', opacity: 0.8 }}>{c.services.introAlv}</span>
           </p>
 
-          <div className="services-toggle">
-            <button
-              className={`toggle-btn ${serviceType === 'photo-video' ? 'active' : ''}`}
-              onClick={() => setServiceType('photo-video')}
-            >
-              {c.services.togglePhotoVideo}
-            </button>
-            <button
-              className={`toggle-btn ${serviceType === 'design' ? 'active' : ''}`}
-              onClick={() => setServiceType('design')}
-            >
-              {c.services.toggleDesign}
-            </button>
-            <button
-              className={`toggle-btn ${serviceType === 'webdesign' ? 'active' : ''}`}
-              onClick={() => setServiceType('webdesign')}
-            >
-              {c.services.toggleWebDesign}
-            </button>
-            <button
-              className={`toggle-btn ${serviceType === 'social' ? 'active' : ''}`}
-              onClick={() => setServiceType('social')}
-            >
-              {c.services.toggleSocial}
-            </button>
-          </div>
-
-          {serviceType === 'social' && (
-            <div className="period-toggle">
-              <button
-                className={`period-btn ${socialPeriod === '3' ? 'active' : ''}`}
-                onClick={() => setSocialPeriod('3')}
-              >
-                {c.services.period3}
-              </button>
-              <button
-                className={`period-btn ${socialPeriod === '6' ? 'active' : ''}`}
-                onClick={() => setSocialPeriod('6')}
-              >
-                {c.services.period6}
-              </button>
-              <button
-                className={`period-btn ${socialPeriod === '12' ? 'active' : ''}`}
-                onClick={() => setSocialPeriod('12')}
-              >
-                {c.services.period12}
-              </button>
-            </div>
-          )}
-
-          {serviceType === 'photo-video' ? (
-            <div className="services-grid">
-            <div className="service-package">
-              <h3>{c.services.photography.title}</h3>
-              <div className="package-price">{c.services.photography.price}</div>
-              <p className="package-description">
-                {c.services.photography.description}
-              </p>
-              <ul className="package-features">
-                {c.services.photography.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'photography')} className="package-learn-more">{c.services.photography.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.photography.monthlyNote}</strong>
-              </div>
+          <div className="tier-summary-grid">
+            <div className="tier-summary-card">
+              <h3>{c.services.togglePhotoVideo}</h3>
+              <div className="package-price">{c.services.startingAt} {c.services.photography.price}</div>
+              <p className="tier-summary-description">{c.services.photography.description}</p>
             </div>
 
-            <div className="service-package">
-              <h3>{c.services.video.title}</h3>
-              <div className="package-price">{c.services.video.price}</div>
-              <p className="package-description">
-                {c.services.video.description}
-              </p>
-              <ul className="package-features">
-                {c.services.video.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'video-production')} className="package-learn-more">{c.services.video.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.video.monthlyNote}</strong>
-              </div>
+            <div className="tier-summary-card">
+              <h3>{c.services.toggleDesign}</h3>
+              <div className="package-price">{c.services.startingAt} {c.services.essentials.price}</div>
+              <p className="tier-summary-description">{c.services.essentials.description}</p>
             </div>
 
-            <div className="service-package featured">
-              <div className="featured-badge">{c.services.mostPopular}</div>
-              <h3>{c.services.bundle.title}</h3>
-              <div className="package-price">{c.services.bundle.price}</div>
-              <p className="package-description">
-                {c.services.bundle.description}
-              </p>
-              <ul className="package-features">
-                {c.services.bundle.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <div className="package-monthly">
-                <strong>{c.services.bundle.monthlyNote}</strong>
-              </div>
+            <div className="tier-summary-card">
+              <h3>{c.services.toggleWebDesign}</h3>
+              <div className="package-price">{c.services.startingAt} {c.services.landingPage.price}</div>
+              <p className="tier-summary-description">{c.services.landingPage.description}</p>
             </div>
 
-          </div>
-          ) : serviceType === 'design' ? (
-            <div className="services-grid">
-            <div className="service-package">
-              <h3>{c.services.essentials.title}</h3>
-              <div className="package-price">{c.services.essentials.price}</div>
-              <p className="package-description">
-                {c.services.essentials.description}
-              </p>
-              <ul className="package-features">
-                {c.services.essentials.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'graphic-design')} className="package-learn-more">{c.services.essentials.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.essentials.monthlyNote}</strong>
+            <div className="tier-summary-card">
+              <h3>{c.services.toggleSocial}</h3>
+              <div className="package-price">
+                {c.services.startingAt} {formatPrice(socialStarterFrom, lang)}<span className="price-period">{perMonthSuffix(lang)}</span>
               </div>
-            </div>
-
-            <div className="service-package featured">
-              <div className="featured-badge">{c.services.mostPopular}</div>
-              <h3>{c.services.brandIdentity.title}</h3>
-              <div className="package-price">{c.services.brandIdentity.price}</div>
-              <p className="package-description">
-                {c.services.brandIdentity.description}
-              </p>
-              <ul className="package-features">
-                {c.services.brandIdentity.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'graphic-design')} className="package-learn-more">{c.services.brandIdentity.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.brandIdentity.monthlyNote}</strong>
-              </div>
-            </div>
-
-            <div className="service-package">
-              <h3>{c.services.fullStudio.title}</h3>
-              <div className="package-price">{c.services.fullStudio.price}</div>
-              <p className="package-description">
-                {c.services.fullStudio.description}
-              </p>
-              <ul className="package-features">
-                {c.services.fullStudio.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'graphic-design')} className="package-learn-more">{c.services.fullStudio.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.fullStudio.monthlyNote}</strong>
-              </div>
+              <p className="tier-summary-description">{c.services.social.starterDescription}</p>
             </div>
           </div>
-          ) : serviceType === 'webdesign' ? (
-            <div className="services-grid">
-            <div className="service-package">
-              <h3>{c.services.landingPage.title}</h3>
-              <div className="package-price">{c.services.landingPage.price}</div>
-              <p className="package-description">
-                {c.services.landingPage.description}
-              </p>
-              <ul className="package-features">
-                {c.services.landingPage.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'web-design')} className="package-learn-more">{c.services.landingPage.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.landingPage.monthlyNote}</strong>
-              </div>
-            </div>
 
-            <div className="service-package featured">
-              <div className="featured-badge">{c.services.mostPopular}</div>
-              <h3>{c.services.businessWebsite.title}</h3>
-              <div className="package-price">{c.services.businessWebsite.price}</div>
-              <p className="package-description">
-                {c.services.businessWebsite.description}
-              </p>
-              <ul className="package-features">
-                {c.services.businessWebsite.features.map((feature, index) => (
-                  <li key={index}>{feature}</li>
-                ))}
-              </ul>
-              <Link to={servicePath(lang, 'web-design')} className="package-learn-more">{c.services.businessWebsite.learnMore}</Link>
-              <div className="package-monthly">
-                <strong>{c.services.businessWebsite.monthlyNote}</strong>
-              </div>
-            </div>
+          <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+            <Link to={pricingPath(lang)} className="tier-cta">{c.services.viewPricingCta}</Link>
           </div>
-          ) : (
-            <>
-            <div className="tier-summary-grid">
-              <div className="tier-summary-card">
-                <h3>{c.services.social.starterTitle}</h3>
-                <div className="package-price">
-                  {formatPrice(socialPricing.starter[socialPeriod], lang)}<span className="price-period">/kk</span>
-                </div>
-                {getSavingsLabel('starter') && <div className="savings-badge">{getSavingsLabel('starter')}</div>}
-                <p className="tier-summary-description">
-                  {c.services.social.starterDescription}
-                </p>
-                <a href="#contact" className="tier-cta" onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}>{c.services.social.getStarted}</a>
-              </div>
-
-              <div className="tier-summary-card">
-                <h3>{c.services.social.growthTitle}</h3>
-                <div className="package-price">
-                  {formatPrice(socialPricing.growth[socialPeriod], lang)}<span className="price-period">/kk</span>
-                </div>
-                {getSavingsLabel('growth') && <div className="savings-badge">{getSavingsLabel('growth')}</div>}
-                <p className="tier-summary-description">
-                  {c.services.social.growthDescription}
-                </p>
-                <a href="#contact" className="tier-cta" onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}>{c.services.social.getStarted}</a>
-              </div>
-
-              <div className="tier-summary-card featured">
-                <div className="featured-badge">{c.services.mostPopular}</div>
-                <h3>{c.services.social.fullManagementTitle}</h3>
-                <div className="package-price">
-                  {formatPrice(socialPricing.fullManagement[socialPeriod], lang)}<span className="price-period">/kk</span>
-                </div>
-                {getSavingsLabel('fullManagement') && <div className="savings-badge">{getSavingsLabel('fullManagement')}</div>}
-                <p className="tier-summary-description">
-                  {c.services.social.fullManagementDescription}
-                </p>
-                <a href="#contact" className="tier-cta" onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}>{c.services.social.getStarted}</a>
-              </div>
-
-              <div className="tier-summary-card">
-                <h3>{c.services.social.fullPackageTitle}</h3>
-                <div className="package-price">
-                  {formatPrice(socialPricing.fullPackage[socialPeriod], lang)}<span className="price-period">/kk</span>
-                </div>
-                {getSavingsLabel('fullPackage') && <div className="savings-badge">{getSavingsLabel('fullPackage')}</div>}
-                <p className="tier-summary-description">
-                  {c.services.social.fullPackageDescription}
-                </p>
-                <a href="#contact" className="tier-cta" onClick={(e) => { e.preventDefault(); scrollToSection('contact') }}>{c.services.social.getStarted}</a>
-              </div>
-            </div>
-
-            <div className="pricing-table-wrapper">
-              <table className="pricing-table">
-                <thead>
-                  <tr>
-                    <th></th>
-                    <th>{c.services.social.starterTitle}</th>
-                    <th>{c.services.social.growthTitle}</th>
-                    <th>{c.services.social.fullManagementTitle}</th>
-                    <th>{c.services.social.fullPackageTitle}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{c.services.social.tableRows.manager}</td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.channels}</td>
-                    <td>{c.services.social.channelsStarter}</td>
-                    <td>{c.services.social.channelsGrowth}</td>
-                    <td>{c.services.social.channelsFullManagement}</td>
-                    <td>{c.services.social.channelsFullPackage}</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.feedPosts}</td>
-                    <td>4</td>
-                    <td>8</td>
-                    <td>12</td>
-                    <td>12</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.stories}</td>
-                    <td>8</td>
-                    <td>12</td>
-                    <td>20</td>
-                    <td>20</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.shortForm}</td>
-                    <td>–</td>
-                    <td>2</td>
-                    <td>6</td>
-                    <td>6</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.shooting}</td>
-                    <td><span className="cross">✗</span></td>
-                    <td><span className="cross">✗</span></td>
-                    <td><span className="tick">✓</span> {c.services.social.shootingFullManagement}</td>
-                    <td><span className="tick">✓</span> {c.services.social.shootingFullPackage}</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.paidAds}</td>
-                    <td><span className="cross">✗</span></td>
-                    <td><span className="cross">✗</span></td>
-                    <td><span className="cross">✗</span></td>
-                    <td><span className="tick">✓</span> {c.services.social.paidAdsFullPackage}</td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.planning}</td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                    <td><span className="tick">✓</span></td>
-                  </tr>
-                  <tr>
-                    <td>{c.services.social.tableRows.reporting}</td>
-                    <td>{c.services.social.reportingStarter}</td>
-                    <td>{c.services.social.reportingGrowth}</td>
-                    <td>{c.services.social.reportingFullManagement}</td>
-                    <td>{c.services.social.reportingFullPackage}</td>
-                  </tr>
-                  <tr className="price-row">
-                    <td>{c.services.social.tableRows.price} ({periodLabels[socialPeriod]})</td>
-                    <td>{formatPrice(socialPricing.starter[socialPeriod], lang)}/kk</td>
-                    <td>{formatPrice(socialPricing.growth[socialPeriod], lang)}/kk</td>
-                    <td>{formatPrice(socialPricing.fullManagement[socialPeriod], lang)}/kk</td>
-                    <td>{formatPrice(socialPricing.fullPackage[socialPeriod], lang)}/kk</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="services-note">
-              <p>
-                <strong>{c.services.addShootNote}</strong>
-              </p>
-            </div>
-            </>
-          )}
 
           <div className="services-note">
             <p>
-              {serviceType === 'photo-video' && (
-                <>
-                  <strong>{c.services.eventsNote}</strong>
-                  <br />
-                </>
-              )}
+              <strong>{c.services.eventsNote}</strong>
+              <br />
               {c.services.referenceNote}
             </p>
           </div>

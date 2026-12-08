@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
 import PortfolioDetailPage from './pages/PortfolioDetailPage'
 import ServicePage from './pages/ServicePage'
+import PricingPage from './pages/PricingPage'
 import StillReal2027Page from './pages/StillReal2027Page'
 import AdminLoginPage from './pages/AdminLoginPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
@@ -28,6 +29,7 @@ const publicChildren = [
   { index: true, element: <HomePage /> },
   { path: 'portfolio/:slug', element: <PortfolioDetailPage /> },
   { path: 'services/:slug', element: <ServicePage /> },
+  { path: 'pricing', element: <PricingPage /> },
   { path: 'reports/still-real-2027', element: <StillReal2027Page /> },
 ]
 
